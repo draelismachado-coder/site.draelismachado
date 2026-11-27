@@ -728,7 +728,6 @@ a,summary{-webkit-tap-highlight-color:transparent}
  .hub{position:relative;display:block;width:100%;max-width:300px;aspect-ratio:1;margin:22px auto 0}
  .hub-l{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
  .hub-l .hl{fill:none;stroke:rgba(201,164,92,.35);stroke-width:1.2;stroke-dasharray:3 5}
- .hub-l .hl:first-child{display:none}
  .hub-l .hl.on{stroke:var(--gold);stroke-width:1.6;stroke-dasharray:4 6;animation:hlFlow 1s linear infinite}
  .hub-orb{fill:none;stroke:rgba(201,164,92,.22);stroke-width:1;stroke-dasharray:2 6;transform-origin:150px 170px;animation:orbSpin 40s linear infinite}
  .hub-n{position:absolute;display:flex;flex-direction:column;align-items:center;gap:6px;transform:translate(-50%,-50%);background:none;border:0;padding:0;cursor:pointer;font:700 13px Lato,sans-serif;color:var(--ink2);-webkit-tap-highlight-color:transparent}
@@ -821,6 +820,56 @@ a,summary{-webkit-tap-highlight-color:transparent}
 }
 @keyframes hlFlow{to{stroke-dashoffset:-20}}
 @keyframes orbSpin{to{transform:rotate(360deg)}}
+
+/* ===== ajustes 27/11 18h50 ===== */
+.xtra2{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
+.xtra2-l{grid-column:1/-1;text-align:center;max-width:none;font-size:22px}
+@media(max-width:960px){.xtra2{grid-template-columns:1fr}}
+.eu-fl{display:block;width:52px;height:42px;margin:0 auto 14px;fill:none;stroke:var(--goldl);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:no-preference){
+ .js .eu .eu-fl path{stroke-dasharray:1;stroke-dashoffset:1}
+ .js .eu.in .eu-fl path{transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)}
+ .js .eu.in .eu-fl path{stroke-dashoffset:0}
+ .js .eu.in .eu-fl path:nth-child(2),.js .eu.in .eu-fl path:nth-child(3){transition-delay:.25s}
+ .js .eu.in .eu-fl path:nth-child(4){transition-delay:.5s}.js .eu.in .eu-fl path:nth-child(5){transition-delay:.7s}
+}
+@media(max-width:760px){
+ .eu{padding:44px 0 48px}
+ .eu-fl{width:44px;height:36px;margin-bottom:10px}
+ .eu-p{margin-top:14px}
+ /* sessão 02 */
+ .c360-h .lead{line-height:1.32;margin-top:6px}
+ .c360-f{line-height:1.32}
+ .hub{aspect-ratio:auto;max-width:300px;margin:20px auto 0;display:flex;flex-direction:column;align-items:center}
+ .hub-y{position:relative;left:auto;top:auto;transform:none;width:76px;height:76px;flex:none}
+ .hub-y b{font-size:20px}
+ .hub-l{position:static;display:block;width:100%;height:auto;inset:auto;margin-top:-1px}
+ .hub-l .hl{fill:none;stroke:rgba(201,164,92,.55);stroke-width:1.3;stroke-dasharray:3 5;animation:none}
+ .hub-l .hl.on{stroke:var(--gold);stroke-width:1.6;animation:hlFlow 1s linear infinite}
+ .hub-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+ .hub-n,.hn0,.hn1,.hn2{position:static;transform:none;left:auto;top:auto;flex-direction:column;gap:10px;justify-self:center;scale:1}
+ .hub-c{width:58px;height:58px;animation:none;translate:none}
+ .hub-c svg{width:27px;height:27px}
+ .hub-n.on .hub-c{transform:none}
+ .hub-t{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;line-height:1}
+ .js .c360.in .hub-n{animation:hubIn .9s cubic-bezier(.3,1.4,.4,1) forwards,hubBob 4.2s ease-in-out 1.6s infinite}
+ .js .c360.in .hn1{animation-delay:.6s,2.3s}.js .c360.in .hn2{animation-delay:.75s,3s}.js .c360.in .hn0{animation-delay:.45s,1.6s}
+ .c360 .arcs{margin-top:16px}
+ /* questões sem categoria */
+ .ftabs,.frs{display:none}
+ .qm{display:grid;gap:10px;margin:24px -20px 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+ .qm-r{list-style:none;margin:0;padding:0;display:flex;gap:10px;width:max-content;animation:qmL 46s linear infinite}
+ .qm-b{animation-name:qmR;animation-duration:40s}
+ .qm:active .qm-r{animation-play-state:paused}
+ .qm li{flex:none;width:214px;padding:14px 16px 15px;border-radius:16px;background:rgba(255,255,255,.82);border:1px solid rgba(201,164,92,.32);box-shadow:0 8px 18px -14px rgba(27,42,33,.35)}
+ .qm h4{font:700 15px/1.25 Lato,sans-serif;color:var(--forest);display:flex;gap:8px;align-items:baseline}
+ .qm h4::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--gold);transform:translateY(-2px)}
+ .qm p{font-size:13.5px;line-height:1.32;color:var(--ink2);margin-top:4px;padding-left:14px}
+ .xtra2{padding:22px 0}.xtra2-l{font-size:20px}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){.qm{overflow-x:auto}.qm-r{animation:none}.qm-r li[aria-hidden]{display:none}.js .c360.in .hub-n{animation:none;opacity:1;scale:1}}
+@keyframes qmL{to{transform:translateX(calc(-50% - 5px))}}
+@keyframes qmR{from{transform:translateX(calc(-50% - 5px))}to{transform:translateX(0)}}
 </style>
 </head>
 <body>
@@ -843,7 +892,7 @@ a,summary{-webkit-tap-highlight-color:transparent}
  <header class="c360-h">
   <p class="label">O cuidado 360</p>
   <h2 class="t">Três frentes. Um só cuidado.</h2>
-  <p class="lead">A saúde da mulher não se resolve em partes. Mente, corpo e movimento se influenciam o tempo todo, por isso são cuidados juntos, na mesma consulta.</p>
+  <p class="lead"><span class="d-only">A saúde da mulher não se resolve em partes. Mente, corpo e movimento se influenciam o tempo todo, por isso são cuidados juntos, na mesma consulta.</span><span class="m-only">Mente, corpo e emoções se influenciam o tempo todo. Por isso, são cuidados juntos.</span></p>
  </header>
  <div class="trip">
   <svg class="thread" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
@@ -851,7 +900,7 @@ a,summary{-webkit-tap-highlight-color:transparent}
    <path pathLength="1" class="th th2" d="M500 0 C492 34 508 66 500 100"/>
    <path pathLength="1" class="th th3" d="M833 0 C833 58 570 46 500 100"/>
   </svg>
-  <div class="hub m-only" role="tablist" aria-label="As três frentes do cuidado"><svg class="hub-l" viewBox="0 0 300 300" aria-hidden="true"><path class="hl" d="M150 92 C150 112 150 120 150 112"/><path id="hp0" class="hl hl0" d="M150 96 C152 112 148 126 150 138"/><path id="hp1" class="hl hl1" d="M66 226 C92 214 106 204 116 196"/><path id="hp2" class="hl hl2" d="M234 226 C208 214 194 204 184 196"/><circle class="hub-orb" cx="150" cy="170" r="70"/><circle class="hpt hpt0" r="2.6"><animateMotion dur="2.2s" begin="0.0s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#hp0"/></animateMotion></circle><circle class="hpt hpt1" r="2.6"><animateMotion dur="2.2s" begin="0.7s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#hp1"/></animateMotion></circle><circle class="hpt hpt2" r="2.6"><animateMotion dur="2.2s" begin="1.4s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#hp2"/></animateMotion></circle></svg><button class="hub-n hn0 on" type="button" role="tab" aria-selected="true" data-i="0"><span class="hub-c"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="3"/><circle cx="20" cy="20" r="9"/><circle cx="20" cy="20" r="15"/></svg></span><span class="hub-t">Mente</span></button><button class="hub-n hn1" type="button" role="tab" aria-selected="false" data-i="1"><span class="hub-c"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="M11 21h5l2.5-6 4 12 3-6h4.5"/></svg></span><span class="hub-t">Corpo</span></button><button class="hub-n hn2" type="button" role="tab" aria-selected="false" data-i="2"><span class="hub-c"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="6"/><path d="M20 4v2M9 15H7M33 15h-2M12 7l1.5 1.5M28 7l-1.5 1.5M4 32c6-5 11-5 16-2s10 3 16-2"/></svg></span><span class="hub-t">Movimento</span></button><div class="hub-y"><span class="hub-yo" aria-hidden="true"></span><b>Você</b></div></div>
+  <div class="hub m-only"><div class="hub-y"><span class="hub-yo" aria-hidden="true"></span><b>Você</b></div><svg class="hub-l" viewBox="0 0 300 56" aria-hidden="true"><path id="hp0" class="hl" d="M50 56 C50 28 110 22 138 2"/><path id="hp1" class="hl" d="M150 56 C150 38 150 20 150 2"/><path id="hp2" class="hl" d="M250 56 C250 28 190 22 162 2"/><circle class="hpt" r="2.6"><animateMotion dur="2s" begin="0.00s" repeatCount="indefinite"><mpath href="#hp0"/></animateMotion></circle><circle class="hpt" r="2.6"><animateMotion dur="2s" begin="0.65s" repeatCount="indefinite"><mpath href="#hp1"/></animateMotion></circle><circle class="hpt" r="2.6"><animateMotion dur="2s" begin="1.30s" repeatCount="indefinite"><mpath href="#hp2"/></animateMotion></circle></svg><div class="hub-row" role="tablist" aria-label="As três frentes do cuidado"><button class="hub-n hn0 on" type="button" role="tab" aria-selected="true" data-i="0"><span class="hub-c"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="3"/><circle cx="20" cy="20" r="9"/><circle cx="20" cy="20" r="15"/></svg></span><span class="hub-t">Mente</span></button><button class="hub-n hn1" type="button" role="tab" aria-selected="false" data-i="1"><span class="hub-c"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="M11 21h5l2.5-6 4 12 3-6h4.5"/></svg></span><span class="hub-t">Corpo</span></button><button class="hub-n hn2" type="button" role="tab" aria-selected="false" data-i="2"><span class="hub-c"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="6"/><path d="M20 4v2M9 15H7M33 15h-2M12 7l1.5 1.5M28 7l-1.5 1.5M4 32c6-5 11-5 16-2s10 3 16-2"/></svg></span><span class="hub-t">Emoções</span></button></div></div>
   <ul class="arcs">
    <li class="arc a-m" style="--i:0"><div class="arc-in"><svg class="ill ill-m" viewBox="0 0 120 120" aria-hidden="true"><circle class="d" cx="60" cy="60" r="8"/><circle class="d r1" cx="60" cy="60" r="22"/><circle class="d r2" cx="60" cy="60" r="36"/><circle class="d r3" cx="60" cy="60" r="50"/></svg><span class="arc-n">01</span><h3>Saúde mental</h3><p>Acolhimento para a ansiedade, o estresse e o cansaço emocional que também pesam no corpo.</p><ul class="arc-tags"><li>Ansiedade</li><li>Estresse</li><li>Autoestima</li></ul></div></li>
    <li class="arc a-c" style="--i:1"><div class="arc-in"><svg class="ill ill-c" viewBox="0 0 120 120" aria-hidden="true"><circle class="d" cx="60" cy="60" r="38"/><g class="orb"><circle class="dot" cx="60" cy="22" r="5"/><circle class="dot" cx="92.9" cy="79" r="5"/><circle class="dot" cx="27.1" cy="79" r="5"/></g><path class="d" d="M38 62h10l5-12 8 24 6-14h15"/></svg><span class="arc-n">02</span><h3>Corpo e metabolismo</h3><p>Hormônios, metabolismo, peso e exames, entendidos em conjunto, e não um de cada vez.</p><ul class="arc-tags"><li>Hormônios</li><li>Diabetes</li><li>Peso</li></ul></div></li>
@@ -863,13 +912,14 @@ a,summary{-webkit-tap-highlight-color:transparent}
 </div></section>
 
 <section class="dk eu" id="voce"><div class="wrap">
+ <svg class="eu-fl" viewBox="0 0 56 44" aria-hidden="true"><path pathLength="1" d="M28 36C21.5 28 21.5 14 28 5c6.5 9 6.5 23 0 31Z"/><path pathLength="1" d="M28 36C19 33.5 11 26 9.5 15.5 18.5 16.5 25.5 24 28 36Z"/><path pathLength="1" d="M28 36c9-2.5 17-10 18.5-20.5C37.5 16.5 30.5 24 28 36Z"/><path pathLength="1" d="M28 36C20 37 11 35 4 29.5M28 36c8 1 17-1 24-6.5"/><path pathLength="1" d="M18 41h20"/></svg>
  <p class="eu-l">Mais do que um número na balança</p>
  <h2 class="eu-h"><span class="d-only">Um cuidado para você voltar</span><span class="m-only">Voltar</span> a se reconhecer como <span class="rot" aria-hidden="true"><b class="on">mulher</b><b>profissional</b><b>esposa</b><b>mãe</b><b>você mesma</b></span><span class="sr">mulher, profissional, esposa, mãe e você mesma</span></h2>
  <p class="eu-p">A rotina, a maternidade e as mil responsabilidades vão empurrando o próprio cuidado para depois. Aqui, ele volta a ser prioridade.</p>
 </div></section>
 
 <section class="lt2 s04" id="atuacao"><div class="glow" aria-hidden="true"></div><div class="wrap">
- <header class="s04-h"><p class="label">Áreas de atuação</p><h2 class="t">Principais questões atendidas</h2><p class="lead">Tudo começa pelo check-up. A partir dele, cada questão é cuidada dentro de uma das três frentes.</p></header>
+ <header class="s04-h"><p class="label">Áreas de atuação</p><h2 class="t">Principais questões atendidas</h2><p class="lead"><span class="d-only">Tudo começa pelo check-up. A partir dele, cada questão é cuidada dentro de uma das três frentes.</span><span class="m-only">Tudo começa pelo check-up. A partir dele, cada questão recebe o cuidado certo.</span></p></header>
  <div class="ckb">
   <svg class="ckb-arc" viewBox="0 0 400 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M60 400V220a140 140 0 0 1 280 0v180"/><path d="M100 400V225a100 100 0 0 1 200 0v175"/><path d="M140 400V230a60 60 0 0 1 120 0v170"/></svg>
   <div class="ckb-t">
@@ -884,6 +934,7 @@ a,summary{-webkit-tap-highlight-color:transparent}
    <li><span class="ckb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></svg></span><span class="ckb-n">03</span><b>Retorno</b><span>Resultados e caminho</span></li>
   </ol>
  </div>
+ <div class="qm m-only" aria-label="Principais questões atendidas"><ul class="qm-r qm-a"><li><h4>Ansiedade e estresse</h4><p>O emocional que também pesa no corpo.</p></li><li><h4>Diabetes tipo 2</h4><p>Com controle e acompanhamento, a vida segue.</p></li><li><h4>Atividade física no seu ritmo</h4><p>Da caminhada ao treino, o movimento possível.</p></li><li><h4>Autoestima</h4><p>A relação com o espelho e com o próprio corpo.</p></li><li><h4>Emagrecimento e efeito sanfona</h4><p>Para quem nunca conseguiu emagrecer de vez.</p></li><li><h4>Composição corporal</h4><p>Músculo, força e disposição, além da balança.</p></li><li><h4>Sono e energia</h4><p>Noites mal dormidas e dias sem disposição.</p></li><li aria-hidden="true"><h4>Ansiedade e estresse</h4><p>O emocional que também pesa no corpo.</p></li><li aria-hidden="true"><h4>Diabetes tipo 2</h4><p>Com controle e acompanhamento, a vida segue.</p></li><li aria-hidden="true"><h4>Atividade física no seu ritmo</h4><p>Da caminhada ao treino, o movimento possível.</p></li><li aria-hidden="true"><h4>Autoestima</h4><p>A relação com o espelho e com o próprio corpo.</p></li><li aria-hidden="true"><h4>Emagrecimento e efeito sanfona</h4><p>Para quem nunca conseguiu emagrecer de vez.</p></li><li aria-hidden="true"><h4>Composição corporal</h4><p>Músculo, força e disposição, além da balança.</p></li><li aria-hidden="true"><h4>Sono e energia</h4><p>Noites mal dormidas e dias sem disposição.</p></li></ul><ul class="qm-r qm-b"><li><h4>Perimenopausa e menopausa</h4><p>As mudanças hormonais de cada fase.</p></li><li><h4>Alimentação simples</h4><p>Mudanças graduais, que cabem na rotina.</p></li><li><h4>Libido</h4><p>Desejo em baixa também é saúde.</p></li><li><h4>Lipedema</h4><p>O acúmulo de gordura doloroso em pernas e braços.</p></li><li><h4>Hábitos e constância</h4><p>Pequenos passos que se sustentam: 1% ao dia.</p></li><li><h4>Pré e pós-operatório</h4><p>Avaliação antes e cuidado na recuperação.</p></li><li aria-hidden="true"><h4>Perimenopausa e menopausa</h4><p>As mudanças hormonais de cada fase.</p></li><li aria-hidden="true"><h4>Alimentação simples</h4><p>Mudanças graduais, que cabem na rotina.</p></li><li aria-hidden="true"><h4>Libido</h4><p>Desejo em baixa também é saúde.</p></li><li aria-hidden="true"><h4>Lipedema</h4><p>O acúmulo de gordura doloroso em pernas e braços.</p></li><li aria-hidden="true"><h4>Hábitos e constância</h4><p>Pequenos passos que se sustentam: 1% ao dia.</p></li><li aria-hidden="true"><h4>Pré e pós-operatório</h4><p>Avaliação antes e cuidado na recuperação.</p></li></ul></div>
  <div class="ftabs m-only" role="tablist" aria-label="Frentes"><button type="button" role="tab" class="on" aria-selected="true" data-i="0" style="--c:#C9A45C"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="3"/><circle cx="20" cy="20" r="9"/><circle cx="20" cy="20" r="15"/></svg>Mente<b>4</b></button><button type="button" role="tab" aria-selected="false" data-i="1" style="--c:#2F6B4A"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="M11 21h5l2.5-6 4 12 3-6h4.5"/></svg>Corpo<b>5</b></button><button type="button" role="tab" aria-selected="false" data-i="2" style="--c:#6F9470"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="6"/><path d="M20 4v2M9 15H7M33 15h-2M12 7l1.5 1.5M28 7l-1.5 1.5M4 32c6-5 11-5 16-2s10 3 16-2"/></svg>Movimento<b>4</b></button></div>
  <div class="frs"><article class="fr fr-m" style="--c:#C9A45C;--bg:#FBF6EA;--n:0">
    <header class="fr-h"><svg class="fr-i" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="3"/><circle cx="20" cy="20" r="9"/><circle cx="20" cy="20" r="15"/></svg><div><span class="fr-k">Frente 01</span><h3>Saúde mental</h3></div><span class="fr-ct">4</span></header>
@@ -896,9 +947,9 @@ a,summary{-webkit-tap-highlight-color:transparent}
    <ol class="fr-l"><li><span class="q-n">3.1</span><div><h4>Atividade física no seu ritmo</h4><p>Da caminhada ao treino, o movimento possível.</p></div></li><li><span class="q-n">3.2</span><div><h4>Composição corporal</h4><p>Músculo, força e disposição, além da balança.</p></div></li><li><span class="q-n">3.3</span><div><h4>Alimentação simples</h4><p>Mudanças graduais, que cabem na rotina.</p></div></li><li><span class="q-n">3.4</span><div><h4>Hábitos e constância</h4><p>Pequenos passos que se sustentam: 1% ao dia.</p></div></li></ol>
   </article></div>
  <div class="xtra2">
-  <p class="xtra2-l">Também na consulta</p>
+  <p class="xtra2-l">Diferenciais de atendimento</p>
   <div class="xt2"><span class="xt2-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2c0 5 10 5 10 10S7 17 7 22"/><path d="M17 2c0 5-10 5-10 10s10 5 10 10"/><path d="M8.5 5h7M8.5 19h7M10 9.5h4M10 14.5h4"/></svg></span><div><h4>Painel nutrigenético</h4><p>Investiga predisposições genéticas ligadas ao metabolismo, às vitaminas e ao peso. <em>Exame à parte do check-up.</em></p></div></div>
-  <div class="xt2"><span class="xt2-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.6"/><path d="M12 8.5v6M8 11l4-1.5 4 1.5M9.5 21l2.5-6.5 2.5 6.5"/></svg></span><div><h4>Peso e alimentação na infância</h4><p>Acompanhamento de crianças e adolescentes, com a família junto no cuidado.</p></div></div>
+  <div class="xt2"><span class="xt2-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.6"/><path d="M12 8.5v6M8 11l4-1.5 4 1.5M9.5 21l2.5-6.5 2.5 6.5"/></svg></span><div><h4>Acompanhamento infantil da sua família</h4><p>Seus filhos também podem ser acompanhados, com a mesma atenção à saúde, ao peso e à alimentação que você recebe.</p></div></div>
  </div>
  <p class="close">A avaliação médica define a causa e o melhor caminho para o seu caso.</p>
  <div class="cta-row"><a class="wa wl" href="#"><svg viewBox="0 0 24 24" width="18" height="18" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Falar no WhatsApp</a></div>
@@ -959,6 +1010,7 @@ document.querySelectorAll('.wl').forEach(a=>{a.href='https://wa.me/'+WA+'?text='
 {const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
 document.querySelectorAll('.orn-draw').forEach(el=>rm?el.classList.add('in'):io.observe(el));
+document.querySelectorAll('.eu').forEach(el=>rm?el.classList.add('in'):io.observe(el));
 if(!rm){const secs=[...document.querySelectorAll('.lt,.lt2')];let t=false;
 const upd=()=>{t=false;const vh=innerHeight;secs.forEach(sec=>{const r=sec.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;sec.style.setProperty('--py',(-(r.top)*0.12).toFixed(1)+'px');sec.querySelectorAll('.orn').forEach(o=>o.style.setProperty('--py',(-(r.top)*0.12).toFixed(1)+'px'))})};
 addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()}}
@@ -1031,13 +1083,13 @@ const car=(track,items,ctrls,extra)=>{if(!track||!items.length)return;let cur=-1
  ctrls.forEach(c=>c.forEach((b,k)=>b.addEventListener('click',()=>go(k))));
  let t=0;track.addEventListener('scroll',()=>{cancelAnimationFrame(t);t=requestAnimationFrame(()=>{const mid=track.scrollLeft+track.clientWidth/2;let best=0,bd=1e9;items.forEach((el,k)=>{const d=Math.abs(el.offsetLeft+el.offsetWidth/2-mid);if(d<bd){bd=d;best=k}});mark(best)})},{passive:true});
  mark(0);return {go,get cur(){return cur}}};
-const c=document.querySelector('.c360');if(c){const L=[...c.querySelectorAll('.hub-l .hl')].slice(1),P=[...c.querySelectorAll('.hpt')],tr=c.querySelector('.arcs');
+const c=document.querySelector('.c360');if(c){const L=[...c.querySelectorAll('.hub-l .hl')],P=[...c.querySelectorAll('.hpt')],tr=c.querySelector('.arcs');
  const k=car(tr,[...c.querySelectorAll('.arc')],[[...c.querySelectorAll('.hub-n')]],i=>{L.forEach((l,j)=>l.classList.toggle('on',j===i));P.forEach((l,j)=>l.classList.toggle('on',j===i))});
  const rmA=matchMedia('(prefers-reduced-motion: reduce)').matches;let timer=0,stopped=false,vis=false;
- const stop=()=>{stopped=true;clearInterval(timer)};
+ let rs=0;const stop=()=>{clearInterval(timer);clearTimeout(rs);rs=setTimeout(run,6000)};
  ['pointerdown','touchstart','wheel'].forEach(ev=>{tr.addEventListener(ev,stop,{passive:true});c.querySelector('.hub').addEventListener(ev,stop,{passive:true})});
- const run=()=>{clearInterval(timer);if(stopped||rmA||!vis||!mq.matches)return;timer=setInterval(()=>k.go((k.cur+1)%3),3400)};
- if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{vis=e.isIntersecting;run()},{threshold:.5}).observe(c.querySelector('.hub'))}
+ const run=()=>{clearInterval(timer);if(rmA||!vis||!mq.matches)return;timer=setInterval(()=>k.go((k.cur+1)%3),3400)};
+ if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{vis=e.isIntersecting;run()},{threshold:.25}).observe(tr)}
 const a=document.querySelector('#atuacao');if(a)car(a.querySelector('.frs'),[...a.querySelectorAll('.fr')],[[...a.querySelectorAll('.ftabs button')]]);
 const f=document.querySelector('#formacao');if(f)car(f.querySelector('.ftraj'),[...f.querySelectorAll('.fcard')],[[...f.querySelectorAll('.fdots i')]]);
 }
